@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الركن الدمشقي</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css"
+      rel="stylesheet"
+      integrity="sha384-fFMX5LqaHoT6olm8r/JTe3Dg4+vFEFXrVlhIo8IGs96iA+JhgKLLYwY4y2fHeyMY"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./navbar.css" />
+    <link rel="stylesheet" href="./footer.css" />
+    <link rel="stylesheet" href="./menu.css" />
+  </head>
+  <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-threshold="[0]">
+    <nav
+      class="navbar navbar-expand-lg fixed-top site-nav"
+      data-bs-theme="dark"
+    >
+      <div class="container">
+        <a class="navbar-brand m-0" href="#">
+          <img src="./images/logo.png" alt="الركن الدمشقي" />
+        </a>
+
+        <div class="nav-actions order-lg-3">
+          <a class="cart-btn" href="#cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l1 13H4L5 8Zm4 2V7a3 3 0 0 1 6 0v3" />
+            </svg>
+            <span>السلة</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="القائمة"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div
+          class="collapse navbar-collapse justify-content-center order-lg-2"
+          id="mainNav"
+        >
+          <ul class="navbar-nav gap-lg-4">
+            <li class="nav-item">
+              <a class="nav-link" href="#offers">العروض</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#menu">المنيو</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">تواصل معانا</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="https://wa.me/201122213232"
+                target="_blank"
+                rel="noopener"
+                >واتساب</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="overlay"></div>
+
+      <div class="buttons">
+        <a class="order" href="#menu">اطلب دلوقتي</a>
+        <a class="offers" href="#offers">العروض</a>
+      </div>
+    </header>
+
+    <main class="my-0 my-md-4">
+      <section id="offers" class="offers-section container py-5">
+        <h2 class="section-title">العروض</h2>
+        <div class="offers-grid">
+          <article class="offer-card">
+            <div class="offer-card__image">
+              <img
+                src="./images/tarwika-chicken.webp"
+                alt="عرض الترويقة فراخ"
+              />
+              <span class="offer-card__discount">17%</span>
+            </div>
+            <div class="offer-card__content">
+              <h3>عرض الترويقة فراخ</h3>
+              <p>1 فراخ وسط + 1 بطاطس</p>
+              <div class="offer-card__price">
+                <strong>100.00 جنيه</strong>
+                <del>120.00 جنيه</del>
+              </div>
+              <button type="button" class="offer-card__button">+ أضف</button>
+            </div>
+          </article>
+          <article class="offer-card">
+            <div class="offer-card__image">
+              <img src="./images/broasted.webp" alt="عرض البروستد" />
+              <span class="offer-card__discount">23%</span>
+            </div>
+            <div class="offer-card__content">
+              <h3>عرض البروستد</h3>
+              <p>وجبة صدر + وجبة ورك مع أرز وبطاطس وعيش وثومية ومخلل</p>
+              <div class="offer-card__price">
+                <strong>275.00 جنيه</strong>
+                <del>355.00 جنيه</del>
+              </div>
+              <button type="button" class="offer-card__button">+ أضف</button>
+            </div>
+          </article>
+          <article class="offer-card">
+            <div class="offer-card__image">
+              <img src="./images/super-makana.webp" alt="عرض سوبر مكنة" />
+              <span class="offer-card__discount">23%</span>
+            </div>
+            <div class="offer-card__content">
+              <h3>عرض سوبر مكنة</h3>
+              <p>وجبة صدر + وجبة ورك مع أرز وبطاطس وعيش وثومية ومخلل</p>
+              <div class="offer-card__price">
+                <strong>275.00 جنيه</strong>
+                <del>355.00 جنيه</del>
+              </div>
+              <button type="button" class="offer-card__button">+ أضف</button>
+            </div>
+          </article>
+          <article class="offer-card">
+            <div class="offer-card__image">
+              <img src="./images/tarwika-mix.webp" alt="عرض الترويقة ميكس" />
+              <span class="offer-card__discount">12%</span>
+            </div>
+            <div class="offer-card__content">
+              <h3>عرض الترويقة ميكس</h3>
+              <p>1 ميكس وسط + 1 بطاطس</p>
+              <div class="offer-card__price">
+                <strong>110.00 جنيه</strong>
+                <del>125.00 جنيه</del>
+              </div>
+              <button type="button" class="offer-card__button">+ أضف</button>
+            </div>
+          </article>
+          <article class="offer-card">
+            <div class="offer-card__image">
+              <img src="./images/tarwika-meat.webp" alt="عرض الترويقة لحم" />
+              <span class="offer-card__discount">12%</span>
+            </div>
+            <div class="offer-card__content">
+              <h3>عرض الترويقة لحم</h3>
+              <p>1 لحمة وسط + 1 بطاطس</p>
+              <div class="offer-card__price">
+                <strong>115.00 جنيه</strong>
+                <del>130.00 جنيه</del>
+              </div>
+              <button type="button" class="offer-card__button">+ أضف</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="menu" class="menu">
+        <div class="container">
+          <h2 class="section-title menu__title">المنيو</h2>
+        </div>
+        <nav class="menu-tabs" aria-label="أقسام المنيو">
+          <div class="container menu-tabs__list" id="menuTabs"></div>
+        </nav>
+        <!-- The items come from menu.js -->
+        <div class="container menu-body" id="menuBody"></div>
+
+        <button type="button" class="menu-bar" id="menuBar" hidden>
+          <span id="menuBarCount"></span>
+          <span id="menuBarTotal"></span>
+        </button>
+      </section>
+
+      <!-- Cart: opens from the navbar button and the gold bar -->
+      <dialog id="cart" class="menu menu-sheet" aria-labelledby="cartTitle">
+        <div class="menu-sheet__head">
+          <h3 id="cartTitle">السلة</h3>
+          <button type="button" id="cartClose">كمّل المنيو</button>
+        </div>
+        <ul class="menu-list" id="cartList"></ul>
+        <div class="menu-sheet__total">
+          <span>الإجمالي</span>
+          <span id="cartTotal"></span>
+        </div>
+      </dialog>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container">
+        <h2 class="site-footer__title">تواصل معانا</h2>
+        <div class="site-footer__grid">
+          <div>
+            <h3>العنوان</h3>
+            <a
+              class="site-footer__item"
+              href="https://www.google.com/maps/search/?api=1&amp;query=%D8%A7%D9%84%D8%B1%D9%83%D9%86%20%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%82%D9%8A%20%D8%A3%D8%A8%D8%B1%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8%20%D8%AD%D9%8A%20%D9%81%D9%8A%D8%B5%D9%84%20%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>أبراج السحاب، أمام مبنى حي فيصل، السويس 43519</span>
+            </a>
+          </div>
+          <div>
+            <h3>الخدمات</h3>
+            <ul>
+              <li class="site-footer__item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 6h12v11H2ZM14 10h4l4 4v3h-8Z" />
+                  <circle cx="7" cy="18" r="2" />
+                  <circle cx="17" cy="18" r="2" />
+                </svg>
+                <span>توصيل</span>
+              </li>
+              <li class="site-footer__item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 5h16v16H4ZM4 10h16M8 3v4M16 3v4" />
+                </svg>
+                <span>حجوزات</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>كلمنا</h3>
+            <ul>
+              <li>
+                <a class="site-footer__item" href="tel:+201024954607">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"
+                    />
+                  </svg>
+                  <span dir="ltr">010 24954607</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="site-footer__item"
+                  href="https://m.me/elrokneldmshqe.eg"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 3c-5 0-9 3.7-9 8.5 0 2.6 1.200 4.800 3 6.3V21l3-1.600c1 .3 2 .4 3 .4 5 0 9-3.6 9-8.3S17 3 12 3ZM7 13.500l3.500-3.500 3 2.500L17 10"
+                    />
+                  </svg>
+                  <span>ماسنجر</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./script.js"></script>
+    <script src="./menu.js"></script>
+  </body>
+</html>

@@ -1,0 +1,488 @@
+/* ========== Menu ========== */
+/* Uses --red, --gold and --body-color from style.css */
+.menu {
+  --menu-ink: #241a18;
+  --menu-muted: #6b4a45;
+  --menu-line: rgba(179, 15, 20, 0.14);
+  /* Height of the fixed navbar: the category bar sticks right under it */
+  --menu-nav: 86px;
+  color: var(--menu-ink);
+  font-family: "Changa", sans-serif;
+  text-align: right;
+}
+
+.menu button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.menu :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Category bar */
+.menu-tabs {
+  position: sticky;
+  top: calc(var(--menu-nav) - 24px);
+  z-index: 5;
+  /* The extra 24px sits behind the navbar's rounded corners */
+  padding-top: 24px;
+  background: var(--body-color);
+  border-bottom: 1px solid var(--menu-line);
+}
+.menu-tabs__list {
+  display: flex;
+  gap: 8px;
+  padding-block: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.menu-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+.menu-tabs a {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 50px;
+  background: #fff;
+  color: var(--menu-ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.menu-tabs a[aria-current] {
+  background: var(--red);
+  color: #fff;
+}
+
+/* Sections */
+#menu {
+  padding-top: 32px;
+}
+.menu__title {
+  margin-bottom: 0;
+}
+.menu-section {
+  padding-top: 28px;
+  /* style.css already keeps 5rem free above every link target */
+  scroll-margin-top: calc(var(--menu-nav) + 64px - 5rem);
+}
+.menu-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.menu-section__head h3 {
+  margin: 0;
+  color: var(--red);
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.menu-section__head p {
+  margin: 2px 0 0;
+  color: var(--menu-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.menu-section__head img {
+  flex: none;
+  width: 92px;
+  height: 92px;
+}
+
+/* Items */
+.menu-list {
+  margin: 0;
+  padding: 4px 16px;
+  border-radius: 18px;
+  background: #fff;
+  list-style: none;
+}
+.menu-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding-block: 12px;
+}
+.menu-item + .menu-item {
+  border-top: 1px solid var(--menu-line);
+}
+.menu-item__text {
+  flex: 1;
+  min-width: 0;
+}
+.menu-item h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.menu-item p {
+  margin: 0;
+  color: var(--menu-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.menu-price {
+  color: var(--red);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+/* Hand-drawn ovals, taken from the printed menu */
+.menu-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.menu-item .menu-options {
+  flex-basis: 100%;
+}
+.menu-options button {
+  min-height: 60px;
+  padding: 4px 0;
+  border: 2px solid var(--menu-ink);
+  border-radius: 58% 42% 46% 54% / 62% 58% 42% 38%;
+  background: transparent;
+  color: var(--menu-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.menu-options button span {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.menu-options button[aria-pressed="true"] {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+.menu-options--section {
+  max-width: 420px;
+  margin-bottom: 14px;
+}
+.menu-options--section button {
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+/* + / - control */
+.menu-qty {
+  flex: none;
+  display: flex;
+  align-items: center;
+  border-radius: 50px;
+}
+.menu-qty button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--red);
+}
+.menu-qty svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.menu-qty output {
+  min-width: 34px;
+  font-weight: 800;
+  text-align: center;
+}
+.menu-qty.is-on {
+  background: var(--red);
+  color: #fff;
+}
+.menu-qty.is-on button {
+  background: transparent;
+  color: #fff;
+}
+.menu-qty:not(.is-on) output,
+.menu-qty:not(.is-on) [data-step="-1"] {
+  display: none;
+}
+
+/* Order bar, shown once something is added */
+.menu-bar {
+  position: fixed;
+  right: 12px;
+  left: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 560px;
+  min-height: 56px;
+  margin-inline: auto;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--gold);
+  color: #241a18;
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(36, 26, 24, 0.28);
+}
+.menu-bar[hidden] {
+  display: none;
+}
+
+/* Order sheet */
+.menu-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--body-color);
+  color: var(--menu-ink);
+}
+.menu-sheet::backdrop {
+  background: rgba(36, 26, 24, 0.6);
+}
+.menu-sheet__head,
+.menu-sheet__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.menu-sheet__head {
+  margin-bottom: 12px;
+}
+.menu-sheet__head h3 {
+  margin: 0;
+  color: var(--red);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.menu-sheet__head button {
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 2px solid var(--red);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--red);
+  font-size: 1rem;
+  font-weight: 800;
+}
+.menu-sheet__total {
+  padding: 16px 16px 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.menu-sheet__empty {
+  margin: 0;
+  padding-block: 16px;
+}
+body:has(.menu-sheet[open]) {
+  overflow: hidden;
+}
+
+/* ========== Tablet and desktop ========== */
+@media (min-width: 768px) {
+  .menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    padding-inline: 24px;
+  }
+  .menu-sheet .menu-list {
+    display: block;
+  }
+  .menu-list .menu-item:nth-child(2) {
+    border-top: 0;
+  }
+  .menu-sheet .menu-item:nth-child(2) {
+    border-top: 1px solid var(--menu-line);
+  }
+}
+
+/* ========== Cards ========== */
+.menu-qty button span {
+  display: none;
+}
+.menu-body .menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  background: none;
+}
+.menu-body .menu-item {
+  align-content: space-between;
+  padding: 14px 12px 12px;
+  border: 1px solid var(--menu-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(179, 15, 20, 0.07);
+  transition: box-shadow 0.3s ease;
+}
+.menu-body .menu-item:hover {
+  box-shadow: 0 14px 32px rgba(179, 15, 20, 0.18);
+}
+.menu-body .menu-item__text {
+  flex-basis: 100%;
+}
+.menu-body .menu-price {
+  margin-top: 2px;
+  font-size: 1.15rem;
+}
+
+/* Photo on top of the card */
+.menu-body .menu-item {
+  overflow: hidden;
+}
+.menu-item--photo > img {
+  flex: none;
+  width: calc(100% + 24px);
+  height: auto;
+  margin: -14px -12px 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--menu-line);
+}
+
+/* Cards with sizes are full width on phones, with the photo beside the name */
+.menu-item--sized,
+.menu-list--sized .menu-item {
+  grid-column: 1 / -1;
+}
+.menu-list--sized .menu-item--photo:not(.menu-item--sized) {
+  grid-column: span 1;
+}
+.menu-list--sized .menu-item--photo > img {
+  width: 128px;
+  margin: 0;
+  border-radius: 12px;
+}
+.menu-body .menu-list--sized .menu-item__text {
+  flex-basis: 0;
+}
+.menu-item--sized h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Name on top, button at the bottom, so cards in a row line up */
+.menu-list:not(.menu-list--sized) .menu-item--photo {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+.menu-list:not(.menu-list--sized) .menu-item--photo .menu-item__text {
+  flex: 1 0 auto;
+}
+.menu-list:not(.menu-list--sized) .menu-item--photo .menu-qty {
+  flex: none;
+}
+
+/* Full-width add button, like the offer cards */
+.menu-body .menu-qty {
+  flex: 1 0 100%;
+  justify-content: space-between;
+  border-radius: 14px;
+}
+.menu-body .menu-qty:not(.is-on) [data-step="1"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.menu-body .menu-qty:not(.is-on) span {
+  display: inline;
+}
+.menu-body .menu-qty:not(.is-on) svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (min-width: 768px) {
+  .menu-body .menu-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .menu-body .menu-list--sized {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .menu-list--sized .menu-item--sized {
+    grid-column: auto;
+  }
+  .menu-body .menu-list .menu-item:nth-child(2) {
+    border-top: 1px solid var(--menu-line);
+  }
+}
+
+@media (max-width: 400px) {
+  .menu {
+    --menu-nav: 72px;
+  }
+}
+
+/* All nine categories fit on one row on desktop */
+@media (min-width: 1200px) {
+  .menu-tabs__list {
+    gap: 6px;
+  }
+  .menu-tabs a {
+    padding-inline: 11px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Photo credits */
+.menu-credits {
+  padding-block: 24px;
+  color: var(--menu-muted);
+  font-size: 0.875rem;
+}
+.menu-credits p {
+  margin: 0;
+}
+.menu-credits summary {
+  padding-block: 12px;
+}
+.menu-credits a {
+  color: var(--red);
+}
+.menu-credits ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Keep the footer readable above the gold bar */
+body:has(.menu-bar:not([hidden])) .site-footer {
+  padding-bottom: 104px;
+}
